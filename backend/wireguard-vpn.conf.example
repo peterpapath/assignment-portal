@@ -1,0 +1,20 @@
+# Example WireGuard VPN Configuration for Hidden Admin Backend
+#
+# 1. Server (wg0.conf)
+# [Interface]
+# Address = 10.8.0.1/24
+# ListenPort = 51820
+# PrivateKey = <SERVER_PRIVATE_KEY>
+#
+# [Peer] # Admin Workstation
+# PublicKey = <ADMIN_CLIENT_PUBLIC_KEY>
+# AllowedIPs = 10.8.0.2/32
+#
+# 2. Configure backend/.env to bind the hidden admin server to the VPN interface:
+# ADMIN_HOST=10.8.0.1
+# ADMIN_PORT=4099
+# ADMIN_ALLOWED_IPS=127.0.0.1,::1,10.8.0.0/24
+# ADMIN_VPN_KEY=vpn-tunnel-secret-2026
+#
+# 3. Admin requests must originate from an allowed VPN/loopback IP AND include:
+#    Header: X-VPN-Tunnel-Key: <ADMIN_VPN_KEY>

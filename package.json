@@ -1,0 +1,21 @@
+{
+  "name": "assignment-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student & Teacher Assignment Portal with Forum and VPN-protected Hidden Admin Backend",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix student-frontend install && npm --prefix teacher-frontend install && npm --prefix admin-frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:admin-backend": "npm --prefix backend run admin:dev",
+    "dev:student": "npm --prefix student-frontend run dev",
+    "dev:teacher": "npm --prefix teacher-frontend run dev",
+    "dev:admin-ui": "npm --prefix admin-frontend run dev",
+    "dev": "npx concurrently -n BACKEND,STUDENT,TEACHER -c yellow,blue,green \"npm run dev:backend\" \"npm run dev:student\" \"npm run dev:teacher\"",
+    "dev:admin": "npx concurrently -n ADMIN_API,ADMIN_UI -c red,magenta \"npm run dev:admin-backend\" \"npm run dev:admin-ui\"",
+    "test:backend": "npm --prefix backend test",
+    "build:frontends": "npm --prefix student-frontend run build && npm --prefix teacher-frontend run build && npm --prefix admin-frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
