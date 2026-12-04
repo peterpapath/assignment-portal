@@ -1,28 +1,37 @@
 # Student & Teacher Assignment Portal
 
-A full-stack assignment submission, grading, and community forum platform with separate Student and Teacher workspaces, a shared public backend, and a **VPN-protected Hidden Admin Backend**.
+A full-stack assignment submission, grading, and community forum platform with separate Student and Teacher workspaces, a main workspace selector page, a shared public backend, and a **VPN-protected Hidden Admin Backend**.
 
-## Workspaces
+## Workspaces & Ports
 
-- **`portal-home/`** (`http://localhost:3000`): Main landing page where users choose Student or Teacher and are redirected to the corresponding workspace port (`5173` or `5174`).
-- **`student-frontend/`** (`http://localhost:5173`): Student registration & login, view assignments, upload/resubmit files, view grades/feedback, and participate in the **Community Forum**.
-- **`teacher-frontend/`** (`http://localhost:5174`): Teacher registration (invite code `TEACH-2026`) & login, create/delete assignments, download student uploads, grade submissions, and participate in the **Community Forum**.
-- **`backend/`** (`http://localhost:4000`): Public REST API (Auth, Assignments, Submissions, Forums) with SQLite persistence (`node:sqlite`).
-- **Hidden Admin Backend (`backend/src/adminServer.js`)** (`http://127.0.0.1:4099`): Separate internal server bound to loopback/VPN interface (`ADMIN_HOST`, default `127.0.0.1`) requiring both an allowed VPN/loopback IP (`ADMIN_ALLOWED_IPS`, e.g. `127.0.0.1,::1,10.8.0.0/24`) and `X-VPN-Tunnel-Key` (`ADMIN_VPN_KEY`, default `vpn-tunnel-secret-2026`). See [wireguard-vpn.conf.example](file:///home/petros/test2/backend/wireguard-vpn.conf.example).
-- **`admin-frontend/`** (`http://127.0.0.1:5175`): Internal Admin Console to edit/suspend/delete accounts, moderate/delete forum posts, and manage assignments.
+| Service | Folder | URL | Description |
+| :--- | :--- | :--- | :--- |
+| **Portal Home** | `portal-home/` | `http://localhost:3000` | Main landing page to choose Student or Teacher and redirect to the right port |
+| **Student Workspace** | `student-frontend/` | `http://localhost:5173` | Student auth, view assignments, upload/resubmit files, view grades/feedback, Community Forum |
+| **Teacher Workspace** | `teacher-frontend/` | `http://localhost:5174` | Teacher auth (invite code `TEACH-2026`), create/delete assignments, download & grade uploads, Community Forum |
+| **Public Backend** | `backend/` | `http://localhost:4000` | REST API (Auth, Assignments, Submissions, Forums) with SQLite (`node:sqlite`) |
+| **Hidden Admin Backend** | `backend/src/adminServer.js` | `http://127.0.0.1:4099` | Separate internal server requiring allowed VPN/loopback IP (`ADMIN_ALLOWED_IPS`) + `X-VPN-Tunnel-Key` |
+| **Admin Console** | `admin-frontend/` | `http://127.0.0.1:5175` | Internal Admin UI to edit/suspend/delete accounts, delete forum posts, and manage assignments |
 
 ## Setup & Run
 
 ```bash
+# Install dependencies for root and all workspaces
 npm install
 npm run install:all
 
-# Start Student + Teacher + Public Backend
+# Start Portal Home (:3000) + Public Backend (:4000) + Student (:5173) + Teacher (:5174)
 npm run dev
 
-# Start Hidden Admin Backend + Admin Console (in a separate terminal / over VPN)
+# Start Hidden Admin Backend (:4099) + Admin Console (:5175)
 npm run dev:admin
 ```
+
+Open **`http://localhost:3000`** in your browser to choose between the Student and Teacher workspaces.
+
+## Configuration
+
+Copy `backend/.env.example` to `backend/.env` to customize ports, secrets, and VPN settings. See [backend/wireguard-vpn.conf.example](backend/wireguard-vpn.conf.example) for WireGuard VPN setup.
 
 Default Admin Credentials (override in `backend/.env`):
 - **Email**: `admin@portal.internal`
@@ -32,6 +41,9 @@ Default Admin Credentials (override in `backend/.env`):
 ## Tests & Builds
 
 ```bash
+# Run backend API integration tests
 npm run test:backend
+
+# Build all 3 React frontends (student, teacher, admin)
 npm run build:frontends
 ```
