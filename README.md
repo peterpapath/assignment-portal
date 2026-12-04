@@ -4,6 +4,7 @@ A full-stack assignment submission, grading, and community forum platform with s
 
 ## Workspaces
 
+- **`portal-home/`** (`http://localhost:3000`): Main landing page where users choose Student or Teacher and are redirected to the corresponding workspace port (`5173` or `5174`).
 - **`student-frontend/`** (`http://localhost:5173`): Student registration & login, view assignments, upload/resubmit files, view grades/feedback, and participate in the **Community Forum**.
 - **`teacher-frontend/`** (`http://localhost:5174`): Teacher registration (invite code `TEACH-2026`) & login, create/delete assignments, download student uploads, grade submissions, and participate in the **Community Forum**.
 - **`backend/`** (`http://localhost:4000`): Public REST API (Auth, Assignments, Submissions, Forums) with SQLite persistence (`node:sqlite`).

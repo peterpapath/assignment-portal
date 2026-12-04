@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment Portal — Choose Workspace</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #64748b;
+        --student: #4f46e5;
+        --student-hover: #4338ca;
+        --student-soft: #eef2ff;
+        --teacher: #0f766e;
+        --teacher-hover: #0d5e58;
+        --teacher-soft: #ccfbf1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 820px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.65rem;
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+      }
+
+      .subtitle {
+        margin: 0 auto 2.25rem;
+        max-width: 540px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        text-align: left;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.25rem;
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+      }
+
+      .badge-student {
+        background: var(--student-soft);
+        color: var(--student);
+      }
+
+      .badge-teacher {
+        background: var(--teacher-soft);
+        color: var(--teacher);
+      }
+
+      .card h2 {
+        margin: 0.75rem 0 0.4rem;
+        font-size: 1.35rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 0.95rem;
+      }
+
+      .actions {
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .btn-student {
+        background: var(--student);
+        color: #fff;
+      }
+
+      .btn-student:hover {
+        background: var(--student-hover);
+      }
+
+      .btn-teacher {
+        background: var(--teacher);
+        color: #fff;
+      }
+
+      .btn-teacher:hover {
+        background: var(--teacher-hover);
+      }
+
+      .btn-outline {
+        background: #f1f5f9;
+        color: var(--text);
+      }
+
+      .btn-outline:hover {
+        background: #e2e8f0;
+      }
+
+      .port-note {
+        margin-top: 1.75rem;
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <span class="eyebrow">Academic Portal</span>
+      <h1>Choose Your Workspace</h1>
+      <p class="subtitle">
+        Select whether you are signing in as a student or a teacher to be redirected to your workspace.
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <div>
+            <span class="badge badge-student">Student Workspace</span>
+            <h2>I am a Student</h2>
+            <p>
+              View posted assignments, upload your work, check teacher grades and feedback, and join the community forum.
+            </p>
+          </div>
+          <div class="actions">
+            <a id="student-login" href="http://localhost:5173/login" class="btn btn-student">
+              Log in as Student
+            </a>
+            <a id="student-register" href="http://localhost:5173/register" class="btn btn-outline">
+              Create Student Account
+            </a>
+          </div>
+        </section>
+
+        <section class="card">
+          <div>
+            <span class="badge badge-teacher">Teacher Workspace</span>
+            <h2>I am a Teacher</h2>
+            <p>
+              Publish assignments, download student submissions, assign grades with feedback, and answer forum questions.
+            </p>
+          </div>
+          <div class="actions">
+            <a id="teacher-login" href="http://localhost:5174/login" class="btn btn-teacher">
+              Log in as Teacher
+            </a>
+            <a id="teacher-register" href="http://localhost:5174/register" class="btn btn-outline">
+              Create Teacher Account
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <p class="port-note">
+        Student Portal runs on port <strong>5173</strong> &bull; Teacher Portal runs on port <strong>5174</strong>
+      </p>
+    </main>
+
+    <script>
+      const host = window.location.hostname || 'localhost';
+      document.getElementById('student-login').href = `http://${host}:5173/login`;
+      document.getElementById('student-register').href = `http://${host}:5173/register`;
+      document.getElementById('teacher-login').href = `http://${host}:5174/login`;
+      document.getElementById('teacher-register').href = `http://${host}:5174/register`;
+    </script>
+  </body>
+</html>
